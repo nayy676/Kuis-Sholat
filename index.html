@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis - Mengaji</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1565689221354-d87f85d4aee2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=10');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c7744 0%, #1a472a 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .header::before {
+            content: '\f518';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        .header::after {
+            content: '\f518';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.2;
+            transform: scaleX(-1);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .student-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-right: 5px solid #2c7744;
+        }
+        
+        .student-form h3 {
+            color: #2c7744;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .student-form h3 i {
+            color: #2c7744;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #2c7744;
+            outline: none;
+        }
+        
+        .input-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2c7744;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #1a472a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-start {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .quiz-container {
+            display: none;
+        }
+        
+        .question-counter {
+            background-color: #f0f7f0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: #2c7744;
+            border-left: 4px solid #2c7744;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .option:hover {
+            background-color: #f0f7f0;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #e8f4e8;
+            border-color: #2c7744;
+        }
+        
+        .option-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #2c7744;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-circle {
+            background-color: #2c7744;
+        }
+        
+        .option.selected .option-circle::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .option-text {
+            font-size: 1rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-prev, .btn-next {
+            min-width: 120px;
+        }
+        
+        .btn-submit {
+            background-color: #d4af37;
+        }
+        
+        .btn-submit:hover {
+            background-color: #b8941f;
+        }
+        
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .result-box {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-top: 5px solid #2c7744;
+        }
+        
+        .score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #2c7744;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 2.5rem;
+            margin: 20px 0;
+        }
+        
+        .ranking-container {
+            background-color: #f0f7f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .ranking-container.show {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .ranking-container h3 {
+            color: #2c7744;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .ranking-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c7744;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .student-name {
+            flex-grow: 1;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .student-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+        
+        .ranking-btn {
+            background-color: #3498db;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .ranking-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+        
+        .student-info {
+            background-color: #e8f4e8;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            color: #2c7744;
+            border-left: 4px solid #2c7744;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .question h3 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-prev, .btn-next {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-book-quran"></i> Kuis - Mengaji</h1>
+            <p>Uji pemahaman sholat dan materi ngaji dengan kuis seru ini!</p>
+        </div>
+        
+        <div class="content">
+            <!-- Form Input Nama Siswa -->
+            <div id="studentForm" class="student-form">
+                <h3><i class="fas fa-user-graduate"></i> Data Siswa</h3>
+                <p>Masukkan nama kedua siswa untuk memulai kuis:</p>
+                <div class="form-group">
+                    <label for="student1">Nama Siswa 1:</label>
+                    <input type="text" id="student1" placeholder="Masukkan nama kamu di sini...">
+                    <div class="input-hint">Contoh: Ahmad, Fatimah, dll.</div>
+                </div>
+                <div class="form-group">
+                    <label for="student2">Nama Siswa 2:</label>
+                    <input type="text" id="student2" placeholder="Masukkan nama kamu di sini...">
+                    <div class="input-hint">Contoh: Siti, Muhammad, dll.</div>
+                </div>
+                <button id="startQuiz" class="btn btn-start">Mulai Kuis <i class="fas fa-play"></i></button>
+            </div>
+            
+            <!-- Info siswa yang sedang mengerjakan -->
+            <div id="studentInfo" class="student-info" style="display: none;">
+                Sedang mengerjakan: <span id="currentStudentName"></span>
+            </div>
+            
+            <!-- Halaman 1: Soal 1-5 -->
+            <div id="quizPage1" class="quiz-container">
+                <div class="question-counter">
+                    <span>Halaman 1 dari 2</span>
+                    <span>Soal 1 sampai 5</span>
+                </div>
+                
+                <div id="question1" class="question">
+                    <h3>1. Sholat subuh berjumlah berapa rakaat?</h3>
+                    <div class="options">
+                        <div class="option" data-question="1" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. 3 rakaat</div>
+                        </div>
+                        <div class="option" data-question="1" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. 2 rakaat</div>
+                        </div>
+                        <div class="option" data-question="1" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. 4 rakaat</div>
+                        </div>
+                        <div class="option" data-question="1" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. 1 rakaat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question2" class="question">
+                    <h3>2. Sholat maghrib berjumlah berapa rakaat?</h3>
+                    <div class="options">
+                        <div class="option" data-question="2" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. 4 rakaat</div>
+                        </div>
+                        <div class="option" data-question="2" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. 3 rakaat</div>
+                        </div>
+                        <div class="option" data-question="2" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. 2 rakaat</div>
+                        </div>
+                        <div class="option" data-question="2" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. 5 rakaat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question3" class="question">
+                    <h3>3. Jumlah sholat wajib dalam sehari semalam ada berapa waktu?</h3>
+                    <div class="options">
+                        <div class="option" data-question="3" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. 3 waktu</div>
+                        </div>
+                        <div class="option" data-question="3" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. 6 waktu</div>
+                        </div>
+                        <div class="option" data-question="3" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. 5 waktu</div>
+                        </div>
+                        <div class="option" data-question="3" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. 4 waktu</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question4" class="question">
+                    <h3>4. Gerakan setelah rukuk dalam sholat adalah?</h3>
+                    <div class="options">
+                        <div class="option" data-question="4" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. Sujud</div>
+                        </div>
+                        <div class="option" data-question="4" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. Iktidal</div>
+                        </div>
+                        <div class="option" data-question="4" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. Salam</div>
+                        </div>
+                        <div class="option" data-question="4" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. Duduk di antara dua sujud</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question5" class="question">
+                    <h3>5. Gerakan terakhir dalam sholat adalah?</h3>
+                    <div class="options">
+                        <div class="option" data-question="5" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. Berdiri</div>
+                        </div>
+                        <div class="option" data-question="5" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. Rukuk</div>
+                        </div>
+                        <div class="option" data-question="5" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. Salam</div>
+                        </div>
+                        <div class="option" data-question="5" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. Sujud</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="nextPage1" class="btn btn-next">Lanjut ke Halaman 2 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Halaman 2: Soal 6-10 -->
+            <div id="quizPage2" class="quiz-container">
+                <div class="question-counter">
+                    <span>Halaman 2 dari 2</span>
+                    <span>Soal 6 sampai 10</span>
+                </div>
+                
+                <div id="question6" class="question">
+                    <h3>6. Sholat zuhur berjumlah berapa rakaat?</h3>
+                    <div class="options">
+                        <div class="option" data-question="6" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. 2 rakaat</div>
+                        </div>
+                        <div class="option" data-question="6" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. 3 rakaat</div>
+                        </div>
+                        <div class="option" data-question="6" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. 4 rakaat</div>
+                        </div>
+                        <div class="option" data-question="6" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. 5 rakaat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question7" class="question">
+                    <h3>7. Sholat ashar dikerjakan pada waktu?</h3>
+                    <div class="options">
+                        <div class="option" data-question="7" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. Pagi hari</div>
+                        </div>
+                        <div class="option" data-question="7" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. Siang hari</div>
+                        </div>
+                        <div class="option" data-question="7" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. Sore hari</div>
+                        </div>
+                        <div class="option" data-question="7" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. Malam hari</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question8" class="question">
+                    <h3>8. Sholat yang dikerjakan di pagi hari adalah?</h3>
+                    <div class="options">
+                        <div class="option" data-question="8" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. Sholat maghrib</div>
+                        </div>
+                        <div class="option" data-question="8" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. Sholat isya</div>
+                        </div>
+                        <div class="option" data-question="8" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. Sholat subuh</div>
+                        </div>
+                        <div class="option" data-question="8" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. Sholat zuhur</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question9" class="question">
+                    <h3>9. Sholat isya berjumlah berapa rakaat?</h3>
+                    <div class="options">
+                        <div class="option" data-question="9" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. 2 rakaat</div>
+                        </div>
+                        <div class="option" data-question="9" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. 3 rakaat</div>
+                        </div>
+                        <div class="option" data-question="9" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. 4 rakaat</div>
+                        </div>
+                        <div class="option" data-question="9" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. 5 rakaat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="question10" class="question">
+                    <h3>10. Gerakan setelah sujud pertama dalam sholat adalah?</h3>
+                    <div class="options">
+                        <div class="option" data-question="10" data-option="a">
+                            <div class="option-circle"></div>
+                            <div class="option-text">A. Berdiri untuk rakaat berikutnya</div>
+                        </div>
+                        <div class="option" data-question="10" data-option="b">
+                            <div class="option-circle"></div>
+                            <div class="option-text">B. Duduk di antara dua sujud</div>
+                        </div>
+                        <div class="option" data-question="10" data-option="c">
+                            <div class="option-circle"></div>
+                            <div class="option-text">C. Salam</div>
+                        </div>
+                        <div class="option" data-question="10" data-option="d">
+                            <div class="option-circle"></div>
+                            <div class="option-text">D. Rukuk</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevPage2" class="btn btn-prev"><i class="fas fa-arrow-left"></i> Kembali ke Halaman 1</button>
+                    <button id="submitQuiz" class="btn btn-submit">Selesai & Lihat Nilai <i class="fas fa-check-circle"></i></button>
+                </div>
+            </div>
+            
+            <!-- Halaman Hasil -->
+            <div id="resultContainer" class="result-container">
+                <div class="result-box">
+                    <h2><i class="fas fa-award"></i> Hasil Kuis Mengaji</h2>
+                    <div class="score" id="finalScore">0</div>
+                    <div class="message" id="resultMessage">Selamat! Kamu hebat!</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p id="studentResultName">Siswa: </p>
+                    <p>Jawaban benar: <span id="correctCount">0</span> dari 10 soal</p>
+                    
+                    <div id="buttonContainer">
+                        <!-- Tombol akan ditampilkan berdasarkan kondisi -->
+                    </div>
+                </div>
+                
+                <!-- Ranking Container (Awalnya tersembunyi) -->
+                <div id="rankingContainer" class="ranking-container">
+                    <h3><i class="fas fa-trophy"></i> Ranking Siswa</h3>
+                    <div class="ranking-list" id="rankingList">
+                        <!-- Ranking akan ditampilkan di sini -->
+                    </div>
+                    <button id="backToQuiz" class="btn ranking-btn">Kembali ke Menu Utama</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Kuis - Mengaji | Dibuat untuk pembelajaran mengaji</p>
+            <p>© 2023 Ustadz/ah Mengaji</p>
+        </div>
+    </div>
+    
+    <!-- Konfeti -->
+    <div id="confetti" class="confetti"></div>
+    
+    <script>
+        // Jawaban yang benar untuk setiap soal (SIMPAN DISINI!)
+        const correctAnswers = {
+            1: 'b', // Sholat subuh = 2 rakaat (B)
+            2: 'b', // Sholat maghrib = 3 rakaat (B)
+            3: 'c', // Jumlah sholat wajib = 5 waktu (C)
+            4: 'b', // Gerakan setelah rukuk = iktidal (B)
+            5: 'c', // Gerakan terakhir = salam (C)
+            6: 'c', // Sholat zuhur = 4 rakaat (C)
+            7: 'c', // Sholat ashar = sore hari (C)
+            8: 'c', // Sholat pagi = subuh (C)
+            9: 'c', // Sholat isya = 4 rakaat (C)
+            10: 'b' // Gerakan setelah sujud pertama = duduk di antara dua sujud (B)
+        };
+        
+        // Data siswa dan jawaban mereka
+        let students = {
+            student1: { name: '', answers: {}, score: 0, completed: false },
+            student2: { name: '', answers: {}, score: 0, completed: false }
+        };
+        
+        // Variabel untuk melacak siswa yang sedang mengerjakan
+        let currentStudent = 1;
+        let studentAnswers = {};
+        let bothStudentsCompleted = false;
+        
+        // Elemen DOM
+        const studentForm = document.getElementById('studentForm');
+        const studentInfo = document.getElementById('studentInfo');
+        const currentStudentName = document.getElementById('currentStudentName');
+        const quizPage1 = document.getElementById('quizPage1');
+        const quizPage2 = document.getElementById('quizPage2');
+        const resultContainer = document.getElementById('resultContainer');
+        const startQuizBtn = document.getElementById('startQuiz');
+        const nextPage1Btn = document.getElementById('nextPage1');
+        const prevPage2Btn = document.getElementById('prevPage2');
+        const submitQuizBtn = document.getElementById('submitQuiz');
+        const student1Input = document.getElementById('student1');
+        const student2Input = document.getElementById('student2');
+        const finalScore = document.getElementById('finalScore');
+        const resultMessage = document.getElementById('resultMessage');
+        const studentResultName = document.getElementById('studentResultName');
+        const correctCount = document.getElementById('correctCount');
+        const buttonContainer = document.getElementById('buttonContainer');
+        const rankingContainer = document.getElementById('rankingContainer');
+        const rankingList = document.getElementById('rankingList');
+        const backToQuizBtn = document.getElementById('backToQuiz');
+        const confetti = document.getElementById('confetti');
+        
+        // Event Listeners
+        startQuizBtn.addEventListener('click', startQuiz);
+        nextPage1Btn.addEventListener('click', () => switchPage(1, 2));
+        prevPage2Btn.addEventListener('click', () => switchPage(2, 1));
+        submitQuizBtn.addEventListener('click', submitQuiz);
+        backToQuizBtn.addEventListener('click', backToMainMenu);
+        
+        // Pilih opsi jawaban
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.option')) {
+                const option = e.target.closest('.option');
+                const question = option.getAttribute('data-question');
+                const selectedOption = option.getAttribute('data-option');
+                
+                // Simpan jawaban
+                studentAnswers[question] = selectedOption;
+                
+                // Hapus seleksi sebelumnya untuk soal ini
+                const options = document.querySelectorAll(`[data-question="${question}"]`);
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Tandai opsi yang dipilih
+                option.classList.add('selected');
+            }
+        });
+        
+        // Fungsi memulai kuis
+        function startQuiz() {
+            const student1Name = student1Input.value.trim();
+            const student2Name = student2Input.value.trim();
+            
+            if (!student1Name || !student2Name) {
+                alert('Harap isi nama kedua siswa!');
+                return;
+            }
+            
+            // Simpan nama siswa
+            students.student1.name = student1Name;
+            students.student2.name = student2Name;
+            
+            // Reset jawaban untuk siswa saat ini
+            studentAnswers = {};
+            
+            // Tampilkan info siswa yang sedang mengerjakan
+            studentInfo.style.display = 'block';
+            currentStudentName.textContent = students[`student${currentStudent}`].name;
+            
+            // Tampilkan halaman kuis pertama
+            studentForm.style.display = 'none';
+            studentInfo.style.display = 'block';
+            quizPage1.style.display = 'block';
+            quizPage2.style.display = 'none';
+            resultContainer.style.display = 'none';
+            rankingContainer.classList.remove('show');
+            
+            // Reset pilihan di halaman 1
+            document.querySelectorAll('#quizPage1 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Reset pilihan di halaman 2
+            document.querySelectorAll('#quizPage2 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+        
+        // Fungsi pindah halaman
+        function switchPage(from, to) {
+            if (from === 1) {
+                quizPage1.style.display = 'none';
+                quizPage2.style.display = 'block';
+            } else {
+                quizPage1.style.display = 'block';
+                quizPage2.style.display = 'none';
+            }
+        }
+        
+        // Fungsi mengirim jawaban
+        function submitQuiz() {
+            // Hitung skor
+            let score = 0;
+            let correct = 0;
+            
+            for (let i = 1; i <= 10; i++) {
+                if (studentAnswers[i] === correctAnswers[i]) {
+                    score += 10;
+                    correct++;
+                }
+            }
+            
+            // Simpan jawaban dan skor siswa
+            students[`student${currentStudent}`].answers = {...studentAnswers};
+            students[`student${currentStudent}`].score = score;
+            students[`student${currentStudent}`].completed = true;
+            
+            // Cek apakah kedua siswa sudah selesai
+            bothStudentsCompleted = students.student1.completed && students.student2.completed;
+            
+            // Tampilkan hasil
+            showResult(score, correct);
+        }
+        
+        // Fungsi menampilkan hasil
+        function showResult(score, correct) {
+            // Sembunyikan halaman kuis dan info siswa
+            quizPage1.style.display = 'none';
+            quizPage2.style.display = 'none';
+            studentInfo.style.display = 'none';
+            rankingContainer.classList.remove('show');
+            
+            // Tampilkan hasil
+            resultContainer.style.display = 'block';
+            
+            // Set nilai
+            finalScore.textContent = score;
+            correctCount.textContent = correct;
+            studentResultName.textContent = `Siswa: ${students[`student${currentStudent}`].name}`;
+            
+            // Set pesan berdasarkan nilai
+            if (score === 100) {
+                resultMessage.textContent = "Luar biasa! Nilai sempurna!";
+                resultMessage.style.color = "#2c7744";
+            } else if (score >= 80) {
+                resultMessage.textContent = "Mantap! Pemahaman sholat kamu sangat baik!";
+                resultMessage.style.color = "#2c7744";
+            } else if (score >= 60) {
+                resultMessage.textContent = "Bagus! Tingkatkan lagi pemahaman sholatnya!";
+                resultMessage.style.color = "#d4af37";
+            } else {
+                resultMessage.textContent = "Semangat! Pelajari lagi materi sholat ya!";
+                resultMessage.style.color = "#e74c3c";
+            }
+            
+            // Tampilkan tombol berdasarkan kondisi
+            updateButtonContainer();
+            
+            // Tampilkan konfeti jika nilai bagus
+            if (score >= 70) {
+                showConfetti();
+                playSuccessSound();
+            }
+        }
+        
+        // Fungsi update tombol berdasarkan kondisi
+        function updateButtonContainer() {
+            let buttonHTML = '';
+            
+            if (!bothStudentsCompleted) {
+                // Jika belum kedua siswa selesai
+                buttonHTML = `
+                    <button id="nextStudentBtn" class="btn">Lanjut ke Siswa Berikutnya</button>
+                `;
+            } else {
+                // Jika kedua siswa sudah selesai
+                buttonHTML = `
+                    <button id="showRankingBtn" class="btn">Lihat Ranking</button>
+                `;
+            }
+            
+            buttonContainer.innerHTML = buttonHTML;
+            
+            // Tambahkan event listener untuk tombol yang baru dibuat
+            if (!bothStudentsCompleted) {
+                document.getElementById('nextStudentBtn').addEventListener('click', nextStudent);
+            } else {
+                document.getElementById('showRankingBtn').addEventListener('click', showRanking);
+            }
+        }
+        
+        // Fungsi lanjut ke siswa berikutnya
+        function nextStudent() {
+            // Pindah ke siswa berikutnya
+            if (currentStudent === 1) {
+                currentStudent = 2;
+            } else {
+                currentStudent = 1;
+            }
+            
+            // Reset jawaban untuk siswa berikutnya
+            studentAnswers = {};
+            
+            // Tampilkan info siswa yang sedang mengerjakan
+            currentStudentName.textContent = students[`student${currentStudent}`].name;
+            
+            // Tampilkan halaman kuis pertama
+            studentInfo.style.display = 'block';
+            quizPage1.style.display = 'block';
+            quizPage2.style.display = 'none';
+            resultContainer.style.display = 'none';
+            
+            // Reset pilihan di halaman 1
+            document.querySelectorAll('#quizPage1 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Reset pilihan di halaman 2
+            document.querySelectorAll('#quizPage2 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+        
+        // Fungsi tampilkan ranking
+        function showRanking() {
+            // Update ranking
+            updateRanking();
+            
+            // Tampilkan ranking container
+            rankingContainer.classList.add('show');
+            
+            // Tampilkan konfeti untuk ranking
+            showRankingConfetti();
+            
+            // Scroll ke ranking container
+            rankingContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Fungsi update ranking
+        function updateRanking() {
+            // Buat array dari data siswa
+            const studentsArray = [
+                { name: students.student1.name, score: students.student1.score },
+                { name: students.student2.name, score: students.student2.score }
+            ];
+            
+            // Urutkan berdasarkan skor (tertinggi ke terendah)
+            studentsArray.sort((a, b) => b.score - a.score);
+            
+            // Tampilkan ranking
+            let rankingHTML = '';
+            studentsArray.forEach((student, index) => {
+                const rank = index + 1;
+                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🎖️';
+                
+                rankingHTML += `
+                    <div class="ranking-item">
+                        <div class="rank">${medal} Peringkat ${rank}</div>
+                        <div class="student-name">${student.name}</div>
+                        <div class="student-score">${student.score}</div>
+                    </div>
+                `;
+            });
+            
+            rankingList.innerHTML = rankingHTML;
+        }
+        
+        // Fungsi kembali ke menu utama
+        function backToMainMenu() {
+            // Reset semua data
+            currentStudent = 1;
+            studentAnswers = {};
+            bothStudentsCompleted = false;
+            
+            // Reset status siswa
+            students.student1.completed = false;
+            students.student2.completed = false;
+            
+            // Kosongkan input nama
+            student1Input.value = '';
+            student2Input.value = '';
+            
+            // Tampilkan form awal
+            studentForm.style.display = 'block';
+            studentInfo.style.display = 'none';
+            quizPage1.style.display = 'none';
+            quizPage2.style.display = 'none';
+            resultContainer.style.display = 'none';
+            rankingContainer.classList.remove('show');
+        }
+        
+        // Fungsi tampilkan konfeti untuk hasil
+        function showConfetti() {
+            confetti.style.display = 'block';
+            
+            // Buat elemen konfeti
+            for (let i = 0; i < 80; i++) {
+                createConfettiPiece();
+            }
+            
+            // Sembunyikan konfeti setelah 4 detik
+            setTimeout(() => {
+                confetti.style.display = 'none';
+                // Hapus semua elemen konfeti
+                while (confetti.firstChild) {
+                    confetti.removeChild(confetti.firstChild);
+                }
+            }, 4000);
+        }
+        
+        // Fungsi tampilkan konfeti untuk ranking
+        function showRankingConfetti() {
+            confetti.style.display = 'block';
+            
+            // Buat elemen konfeti khusus untuk ranking (lebih banyak)
+            for (let i = 0; i < 150; i++) {
+                createConfettiPiece(true);
+            }
+            
+            // Sembunyikan konfeti setelah 5 detik
+            setTimeout(() => {
+                confetti.style.display = 'none';
+                // Hapus semua elemen konfeti
+                while (confetti.firstChild) {
+                    confetti.removeChild(confetti.firstChild);
+                }
+            }, 5000);
+        }
+        
+        // Fungsi membuat elemen konfeti
+        function createConfettiPiece(isRanking = false) {
+            const confettiPiece = document.createElement('div');
+            confettiPiece.style.position = 'absolute';
+            confettiPiece.style.width = Math.random() * 10 + 5 + 'px';
+            confettiPiece.style.height = Math.random() * 10 + 5 + 'px';
+            confettiPiece.style.backgroundColor = getRandomColor();
+            confettiPiece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confettiPiece.style.left = Math.random() * 100 + 'vw';
+            confettiPiece.style.top = '-10px';
+            confettiPiece.style.opacity = '0.8';
+            confettiPiece.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            // Untuk ranking confetti, tambahkan beberapa bentuk berbeda
+            if (isRanking && Math.random() > 0.7) {
+                confettiPiece.style.width = '12px';
+                confettiPiece.style.height = '12px';
+                confettiPiece.style.backgroundColor = '#ffd700'; // Emas untuk ranking
+                confettiPiece.innerHTML = '★';
+                confettiPiece.style.fontSize = '12px';
+                confettiPiece.style.textAlign = 'center';
+                confettiPiece.style.lineHeight = '12px';
+                confettiPiece.style.color = '#fff';
+            }
+            
+            confetti.appendChild(confettiPiece);
+            
+            // Animasi konfeti jatuh
+            const animationDuration = isRanking ? 
+                Math.random() * 4000 + 3000 : 
+                Math.random() * 3000 + 2000;
+                
+            const animation = confettiPiece.animate([
+                { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], {
+                duration: animationDuration,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+            
+            // Hapus elemen setelah animasi selesai
+            animation.onfinish = () => {
+                if (confettiPiece.parentNode) {
+                    confettiPiece.remove();
+                }
+            };
+        }
+        
+        // Fungsi warna acak untuk konfeti
+        function getRandomColor() {
+            const colors = ['#2c7744', '#d4af37', '#e74c3c', '#3498db', '#9b59b6', '#1abc9c', '#f39c12'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Fungsi memainkan suara sukses
+        function playSuccessSound() {
+            // Coba memainkan suara menggunakan Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('Audio tidak didukung di browser ini');
+            }
+        }
+        
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default - kosongkan input
+            student1Input.value = '';
+            student2Input.value = '';
+            studentForm.style.display = 'block';
+            studentInfo.style.display = 'none';
+            quizPage1.style.display = 'none';
+            quizPage2.style.display = 'none';
+            resultContainer.style.display = 'none';
+            rankingContainer.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
